@@ -1,0 +1,189 @@
+/* ---------- Cards ---------- */
+.card {
+  background: var(--cream);
+  background-image: var(--halftone);
+  background-size: 10px 10px;
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Stickers ---------- */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  background: var(--mango);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.sticker.mini { font-size: 13px; padding: 4px 10px; box-shadow: 3px 3px 0 var(--ink); }
+.tilt-l { transform: rotate(-3deg); }
+.tilt-r { transform: rotate(3deg); }
+
+/* ---------- Arcade keys ---------- */
+.btn, .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--cream);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.12s ease, background-color 0.15s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.btn:hover, .chip:hover { background: var(--mango-soft); }
+.btn:active, .chip:active, .key.is-pressed { box-shadow: var(--shadow-press); }
+.btn.primary { background: var(--flamingo); color: var(--cream); }
+.btn.primary:hover { background: #ff5a95; }
+.btn.ghost { background: var(--cream-2); }
+
+.chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.chip.is-on { background: var(--lagoon); }
+
+.icon-btn { min-height: 44px; width: 44px; padding: 0; }
+
+/* ---------- Fields ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > label { font-weight: 700; font-size: 14px; }
+
+input[type="number"], select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 500;
+  background: #FFFBF2;
+  border: var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 3px 3px 0 rgba(23, 11, 38, 0.08);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"]:focus, select:focus { outline: none; background: #fff; box-shadow: 0 0 0 4px var(--mango); }
+input::placeholder { color: var(--ink-50); }
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+.field.checkbox { flex-direction: row; align-items: center; gap: 12px; }
+.field.checkbox label { font-weight: 500; font-size: 14px; cursor: pointer; }
+input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  background: #FFFBF2;
+  border: var(--line);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+input[type="checkbox"]:checked { background: var(--lagoon); }
+input[type="checkbox"]:checked::after {
+  content: "";
+  width: 12px;
+  height: 7px;
+  border-left: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+/* ---------- Meter ---------- */
+.meter {
+  position: relative;
+  height: 22px;
+  background: var(--cream-2);
+  border: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.meter.small { height: 14px; border-width: 2px; }
+.meter-fill {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(-45deg, var(--sunset) 0 10px, var(--mango) 10px 20px);
+  border-right: 3px solid var(--ink);
+  transition: width 0.5s cubic-bezier(.2, .9, .3, 1.2);
+}
+.meter.small .meter-fill { border-right-width: 2px; }
+.meter-fill.is-full { background: repeating-linear-gradient(-45deg, var(--lagoon) 0 10px, #5BE3C9 10px 20px); border-right: 0; }
+
+/* ---------- Coins ---------- */
+.coin {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFE48A 0 30%, var(--mango) 31%);
+  border: 2px solid var(--ink);
+  box-shadow: inset -2px -2px 0 rgba(255, 122, 26, 0.7);
+  flex: none;
+}
+.coin.sur { background: radial-gradient(circle at 35% 35%, #FF9CC2 0 30%, var(--flamingo) 31%); box-shadow: inset -2px -2px 0 rgba(23, 11, 38, 0.25); }
+.coin.cess { background: radial-gradient(circle at 35% 35%, #8FF2DE 0 30%, var(--lagoon) 31%); box-shadow: inset -2px -2px 0 rgba(23, 11, 38, 0.25); }
+.coin.blocked { background: var(--cream-2); opacity: 0.75; box-shadow: none; position: relative; }
+.coin.blocked::after {
+  content: "";
+  position: absolute;
+  inset: 6px -2px auto;
+  height: 3px;
+  background: var(--ink);
+  transform: rotate(-40deg);
+  top: 6px;
+}
+
+/* ---------- Tables ---------- */
+.table-scroll { overflow-x: auto; margin: 0 0 16px; border: var(--line); border-radius: var(--radius-sm); background: #FFFBF2; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 2px dashed rgba(23, 11, 38, 0.2); }
+thead th { background: var(--ink); color: var(--mango); font-family: var(--font-display); font-weight: 400; font-size: 13px; letter-spacing: 0.03em; border-bottom: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- FX ---------- */
+.fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 120; overflow: hidden; }
+.confetti { position: absolute; width: 10px; height: 14px; border: 2px solid var(--ink); border-radius: 3px; }
+.pop-float {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 18px;
+  padding: 4px 10px;
+  border: var(--line);
+  border-radius: 10px;
+  background: var(--lagoon);
+  box-shadow: 3px 3px 0 var(--ink);
+  white-space: nowrap;
+}
