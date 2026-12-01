@@ -43,7 +43,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--sky-gradient);
+  background: linear-gradient(180deg, var(--night) 0%, var(--grape) 100%);
   padding: 80px 0 64px;
   isolation: isolate;
 }
@@ -62,37 +62,6 @@
     radial-gradient(2px 2px at 54% 36%, var(--cream) 50%, transparent 51%);
   opacity: 0.85;
 }
-.sun {
-  position: absolute;
-  width: clamp(260px, 38vw, 560px);
-  left: 50%;
-  bottom: 40px;
-  translate: -50% 0;
-  opacity: 0.95;
-}
-.cloud {
-  position: absolute;
-  height: 28px;
-  background: var(--flamingo-soft);
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  box-shadow: 4px 4px 0 var(--ink);
-}
-.cloud::before, .cloud::after {
-  content: "";
-  position: absolute;
-  bottom: 8px;
-  background: inherit;
-  border: inherit;
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-}
-.cloud::before { left: 18%; width: 40%; height: 26px; }
-.cloud::after { left: 48%; width: 30%; height: 18px; }
-.cloud.c1 { width: 150px; top: 22%; left: 4%; }
-.cloud.c2 { width: 110px; top: 12%; right: 8%; background: var(--mango-soft); }
-.cloud.c3 { width: 90px; top: 46%; right: 30%; opacity: 0.8; }
-.palms { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(120px, 22vw, 260px); }
 
 /* ---------- Title ---------- */
 .hero-inner { width: min(1280px, 100% - 32px); margin-inline: auto; }
@@ -119,6 +88,7 @@
 .money-box { position: relative; display: flex; align-items: center; }
 .money-box .rupee { position: absolute; left: 14px; font-family: var(--font-display); font-size: 22px; pointer-events: none; }
 .money-box input { padding-left: 40px; font-family: var(--font-display); font-size: 24px; min-height: 56px; padding-right: 110px; }
+@media (max-width: 480px) { .money-box input::placeholder { font-size: 0.72em; } }
 .money-box .words {
   position: absolute;
   right: 10px;
